@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Login - Equipment Management System</title>
+    <title>Login - Inventory Management System</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -98,7 +98,7 @@
 
     <div class="login-container">
         <div class="login-header">
-            <h1>Equipment Management</h1>
+            <h1>Inventory Management</h1>
             <p>Sign in to your account</p>
         </div>
 
