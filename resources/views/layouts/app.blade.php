@@ -229,19 +229,8 @@
 
     <!-- Main Content Wrapper -->
     <div class="main-wrapper">
-        <!-- Top Navbar -->
+        <!-- Top Navbar (User profile removed) -->
         <header class="top-navbar">
-            <div class="user-profile">
-                <div class="user-details">
-                    <span class="user-name">{{ Auth::user() ? Auth::user()->name : 'Guest' }}</span>
-                    <span class="user-email">{{ Auth::user() ? Auth::user()->email : '' }}</span>
-                </div>
-                <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" class="d-none">
-                    @csrf
-                </form>
-                <a href="#" class="logout-link"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
-            </div>
         </header>
 
         <!-- Dynamic Content -->

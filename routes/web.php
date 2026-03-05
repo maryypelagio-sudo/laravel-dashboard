@@ -9,22 +9,13 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 
-// Authentication routes (public)
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
-
-// Logout (protected)
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('auth.logout');
-
-// Redirect root to dashboard or login
+// Redirect root to dashboard
 Route::get('/', function () {
-    return auth()->check() ? redirect('/dashboard') : redirect('/login');
+    return redirect('/dashboard');
 });
 
-// Protected routes (require authentication)
-Route::middleware(['auth', 'check.force.password.change'])->group(function () {
+// Protected routes (no longer require authentication)
+Route::group([], function () {
     // Dashboard page
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -69,8 +60,8 @@ Route::middleware(['auth', 'check.force.password.change'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
 });
 
-// Password change route (included in auth but excluded from force password change check)
-Route::middleware('auth')->group(function () {
+// General non-auth routes
+Route::group([], function () {
     Route::get('/change-password', [UserController::class, 'showChangePassword'])->name('change-password.show');
     Route::post('/change-password', [UserController::class, 'changePassword'])->name('change-password.update');
 });
